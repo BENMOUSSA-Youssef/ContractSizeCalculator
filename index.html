@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JoeLab Contract Size Calculator</title>
+    <meta name="description" content="Free futures contract size calculator. Calculate the exact number of E-mini and Micro contracts based on your risk amount and stop loss distance.">
+    <meta name="keywords" content="contract size calculator, futures calculator, E-mini, Micro contracts, trading calculator, risk management, stop loss calculator">
+    <meta name="author" content="JoeLab">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="JoeLab Contract Size Calculator">
+    <meta property="og:description" content="Calculate the exact number of E-mini and Micro contracts for your trades based on risk and stop loss.">
+    <meta property="og:type" content="website">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Glow Effects -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo-group">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect x="2" y="2" width="24" height="24" rx="6" fill="url(#logoGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                        <rect x="7" y="14" width="3" height="8" rx="1" fill="white" opacity="0.9"/>
+                        <rect x="12.5" y="10" width="3" height="12" rx="1" fill="white" opacity="0.9"/>
+                        <rect x="18" y="6" width="3" height="16" rx="1" fill="white" opacity="0.9"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+                                <stop offset="0%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#3b82f6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">JoeLab</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">
+            Contract Size <span class="accent">Calculator</span>
+        </h1>
+        <p class="hero-subtitle">Calculate the exact number of E-mini and Micro contracts you need based on your risk tolerance and stop loss distance.</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="calculator-layout">
+
+            <!-- Calculator Card -->
+            <div class="calculator-card">
+                <!-- Step Progress -->
+                <div class="step-progress">
+                    <div class="step active" id="step1">
+                        <div class="step-dot">1</div>
+                        <span class="step-label">Set Risk</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step2">
+                        <div class="step-dot">2</div>
+                        <span class="step-label">Stop Loss</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step3">
+                        <div class="step-dot">3</div>
+                        <span class="step-label">Calculate</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step4">
+                        <div class="step-dot">4</div>
+                        <span class="step-label">Results</span>
+                    </div>
+                </div>
+
+                <!-- Inputs -->
+                <div class="input-section">
+                    <div class="input-group" id="inputGroupRisk">
+                        <label for="riskAmount">Risk Amount</label>
+                        <div class="input-wrapper">
+                            <span class="prefix">$</span>
+                            <input type="number" id="riskAmount" placeholder="e.g. 500" step="10" min="0">
+                        </div>
+                        <span class="input-hint">How much are you willing to risk on this trade?</span>
+                    </div>
+
+                    <div class="input-group" id="inputGroupSL">
+                        <label for="stopLoss">Stop Loss Distance</label>
+                        <div class="input-wrapper">
+                            <span class="prefix">Pts</span>
+                            <input type="number" id="stopLoss" placeholder="e.g. 35" step="0.25" min="0">
+                        </div>
+                        <span class="input-hint">Distance in points from your entry to stop loss.</span>
+                    </div>
+                </div>
+
+                <!-- Calculate Button -->
+                <button id="calculateBtn" class="primary-btn">
+                    <span class="btn-text">Calculate Contracts</span>
+                    <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection">
+                    <div class="results-header">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 1L13 7L19 8L14.5 12.5L15.5 19L10 16L4.5 19L5.5 12.5L1 8L7 7L10 1Z" fill="#f59e0b"/>
+                        </svg>
+                        <span>Your Contract Size</span>
+                    </div>
+
+                    <div class="results-grid">
+                        <div class="result-card emini-card">
+                            <div class="result-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="3" width="18" height="18" rx="4" stroke="#f59e0b" stroke-width="2"/>
+                                    <path d="M8 12L11 15L16 9" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="result-label">E-mini Contracts</div>
+                            <div class="result-value" id="eminiResult">—</div>
+                            <div class="result-subtext" id="eminiRiskPerContract">Enter values above</div>
+                        </div>
+
+                        <div class="result-card micro-card">
+                            <div class="result-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="3" width="18" height="18" rx="4" stroke="#3b82f6" stroke-width="2"/>
+                                    <path d="M8 12L11 15L16 9" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="result-label">Micro Contracts</div>
+                            <div class="result-value" id="microResult">—</div>
+                            <div class="result-subtext" id="microRiskPerContract">Enter values above</div>
+                        </div>
+                    </div>
+
+                    <div class="result-breakdown" id="resultBreakdown"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Tip Card -->
+                <div class="info-card tip-card">
+                    <div class="info-card-header">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2C5.58 2 2 5.58 2 10C2 14.42 5.58 18 10 18C14.42 18 18 14.42 18 10C18 5.58 14.42 2 10 2ZM10 15C9.45 15 9 14.55 9 14C9 13.45 9.45 13 10 13C10.55 13 11 13.45 11 14C11 14.55 10.55 15 10 15ZM11 11H9V5H11V11Z" fill="#22c55e"/>
+                        </svg>
+                        <span>Quick Tip</span>
+                    </div>
+                    <p class="info-card-body">Always round <strong>down</strong> your contract size to the nearest whole number. It's better to risk slightly less than your maximum to maintain proper risk management.</p>
+                </div>
+
+                <!-- Rules Card -->
+                <div class="info-card rules-card">
+                    <div class="info-card-header">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 4H16V16H4V4Z" stroke="#3b82f6" stroke-width="2" rx="2"/>
+                            <path d="M7 8H13M7 10H13M7 12H10" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>How It Works</span>
+                    </div>
+                    <ul class="rules-list">
+                        <li>
+                            <span class="rule-bullet amber"></span>
+                            <span>1 E-mini Point = <strong>$20</strong> per contract</span>
+                        </li>
+                        <li>
+                            <span class="rule-bullet blue"></span>
+                            <span>1 Micro Point = <strong>$2</strong> per contract</span>
+                        </li>
+                        <li>
+                            <span class="rule-bullet green"></span>
+                            <span>1 E-mini = <strong>10</strong> Micro contracts</span>
+                        </li>
+                        <li>
+                            <span class="rule-bullet white"></span>
+                            <span>Contracts = Risk ÷ (Stop Loss × Point Value)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <h2 class="section-title">Frequently Asked <span class="accent">Questions</span></h2>
+
+            <div class="faq-item">
+                <h3 class="faq-question">What is a contract size calculator?</h3>
+                <p class="faq-answer">A contract size calculator helps traders determine how many futures contracts they can trade based on their risk amount and stop loss distance. It ensures you're risking an appropriate amount per trade relative to your account size.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="faq-question">What's the difference between E-mini and Micro contracts?</h3>
+                <p class="faq-answer">E-mini contracts are standard-sized futures contracts where 1 point equals $50 per contract. Micro contracts are 1/10th the size of E-mini contracts, meaning 1 point equals $5. This makes Micro contracts ideal for smaller accounts or more precise position sizing.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="faq-question">How do I use this calculator?</h3>
+                <p class="faq-answer">Simply enter your total risk amount (how much you're willing to lose on a trade) and your stop loss distance in points. The calculator will show you exactly how many E-mini or Micro contracts you should trade to stay within your risk limits.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="faq-question">Should I round up or down my contract size?</h3>
+                <p class="faq-answer">Always round down. If the calculator shows 2.7 contracts, trade 2 contracts instead of 3. Rounding up means you'll be risking more than your intended amount, which can lead to larger-than-expected losses.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="faq-question">Why is proper position sizing important?</h3>
+                <p class="faq-answer">Proper position sizing is one of the most critical aspects of risk management. It ensures that no single trade can significantly damage your account. Most professional traders risk between 1-2% of their account per trade, and this calculator helps you determine the exact number of contracts to achieve that.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p class="footer-text">© 2026 JoeLab Contract Size Calculator. All rights reserved.</p>
+            <p class="footer-disclaimer">This tool is for educational purposes only. Always practice proper risk management.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
